@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeStore - Free E-commerce Site Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5b6bf0;
+            --secondary: #7e53eb;
+            --dark: #2d3748;
+            --light: #f8f9fa;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --gray: #6b7280;
+            --light-gray: #e5e7eb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f3f4f6;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .builder-section {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin: 3rem 0;
+        }
+        
+        .builder-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .builder-header h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .editor {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .code-editor {
+            background: #2d3748;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .editor-header {
+            background: #1a202c;
+            color: white;
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .editor-textarea {
+            width: 100%;
+            min-height: 300px;
+            background: #2d3748;
+            color: #cbd5e0;
+            border: none;
+            padding: 1rem;
+            font-family: 'Courier New', Courier, monospace;
+            resize: vertical;
+        }
+        
+        .preview {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            padding: 1rem;
+            min-height: 300px;
+        }
+        
+        .preview-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--gray);
+        }
+        
+        .preview-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--light-gray);
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .instructions {
+            background: #f1f5f9;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 3rem 0;
+        }
+        
+        .instructions h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--dark);
+        }
+        
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .step {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .editor {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">
+                    <i class="fas fa-store"></i>
+                    FreeStore
+                </div>
+                <div class="nav-links">
+                    <a href="#features">Features</a>
+                    <a href="#builder">Builder</a>
+                    <a href="#instructions">Instructions</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="container">
+        <section class="hero">
+            <h1>Create Your Free E-commerce Store</h1>
+            <p>Build a professional online store for free and deploy it to GitHub Pages. No coding experience required!</p>
+            <a href="#builder" class="btn">Get Started</a>
+        </section>
+        
+        <section id="features" class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+                <h3>Product Management</h3>
+                <p>Easily add, edit, and manage your products with a simple interface.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-paint-brush"></i>
+                </div>
+                <h3>Customizable Themes</h3>
+                <p>Choose from multiple themes and customize colors to match your brand.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <h3>Payment Processing</h3>
+                <p>Integrated with free payment options like PayPal and Stripe.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Mobile Responsive</h3>
+                <p>Your store will look great on all devices - phones, tablets, and desktops.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3>Fast Hosting</h3>
+                <p>GitHub Pages provides fast, reliable hosting completely free of charge.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3>Secure</h3>
+                <p>All stores come with HTTPS encryption for secure transactions.</p>
+            </div>
+        </section>
+        
+        <section id="builder" class="builder-section">
+            <div class="builder-header">
+                <h2>Store Builder</h2>
+                <p>Customize your store using the editors below</p>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="products">Products</div>
+                <div class="tab" data-tab="theme">Theme</div>
+                <div class="tab" data-tab="settings">Settings</div>
+            </div>
+            
+            <div class="tab-content active" id="products-tab">
+                <div class="editor">
+                    <div class="code-editor">
+                        <div class="editor-header">
+                            <span>Product Data (JSON)</span>
+                            <button class="btn">Reset</button>
+                        </div>
+                        <textarea class="editor-textarea" id="products-data">[
+  {
+    "id": 1,
+    "name": "Classic White T-Shirt",
+    "price": 19.99,
+    "description": "100% cotton premium t-shirt for everyday wear.",
+    "image": "https://placehold.co/300x400/5b6bf0/white?text=T-Shirt"
+  },
+  {
+    "id": 2,
+    "name": "Denim Jacket",
+    "price": 49.99,
+    "description": "Vintage style denim jacket for a casual look.",
+    "image": "https://placehold.co/300x400/5b6bf0/white?text=Jacket"
+  },
+  {
+    "id": 3,
+    "name": "Running Shoes",
+    "price": 89.99,
+    "description": "Lightweight running shoes with extra cushioning.",
+    "image": "https://placehold.co/300x400/5b6bf0/white?text=Shoes"
+  }
+]</textarea>
+                    </div>
+                    
+                    <div class="preview">
+                        <div class="preview-placeholder">
+                            <i class="fas fa-cube"></i>
+                            <p>Product preview will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="theme-tab">
+                <div class="editor">
+                    <div class="code-editor">
+                        <div class="editor-header">
+                            <span>CSS Styles</span>
+                            <button class="btn">Reset</button>
+                        </div>
+                        <textarea class="editor-textarea" id="css-data">:root {
+  --primary: #5b6bf0;
+  --secondary: #7e53eb;
+  --accent: #10b981;
+  --text: #2d3748;
+  --background: #f8f9fa;
+  --card-bg: #ffffff;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--background);
+}
+
+.header {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 1rem 0;
+}
+
+.product-card {
+  background: var(--card-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--secondary);
+}</textarea>
+                    </div>
+                    
+                    <div class="preview">
+                        <div class="preview-placeholder">
+                            <i class="fas fa-palette"></i>
+                            <p>Theme preview will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tab-content" id="settings-tab">
+                <div class="editor">
+                    <div class="code-editor">
+                        <div class="editor-header">
+                            <span>Store Configuration</span>
+                            <button class="btn">Reset</button>
+                        </div>
+                        <textarea class="editor-textarea" id="settings-data">{
+  "storeName": "My FreeStore",
+  "description": "Welcome to my online store built with FreeStore!",
+  "currency": "USD",
+  "paymentMethods": ["paypal", "stripe"],
+  "socialMedia": {
+    "instagram": "https://instagram.com/mystore",
+    "facebook": "https://facebook.com/mystore"
+  },
+  "contactEmail": "contact@mystore.com",
+  "shipping": {
+    "domestic": 4.99,
+    "international": 14.99
+  }
+}</textarea>
+                    </div>
+                    
+                    <div class="preview">
+                        <div class="preview-placeholder">
+                            <i class="fas fa-cog"></i>
+                            <p>Settings preview will appear here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button class="btn" id="preview-btn">
+                    <i class="fas fa-eye"></i> Preview Store
+                </button>
+                <button class="btn btn-outline" id="export-btn">
+                    <i class="fas fa-download"></i> Export Store
+                </button>
+            </div>
+        </section>
+        
+        <section id="instructions" class="instructions">
+            <h2>How to Publish Your Store on GitHub Pages</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create GitHub Account</h3>
+                    <p>Sign up for a free account at github.com if you don't have one already.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Create New Repository</h3>
+                    <p>Create a new repository named "your-username.github.io" (replace with your username).</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Upload Your Files</h3>
+                    <p>Upload the HTML, CSS, and JS files generated by FreeStore to your repository.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Enable GitHub Pages</h3>
+                    <p>Go to repository Settings → Pages → Select main branch as source.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Wait for Deployment</h3>
+                    <p>Wait a few minutes for GitHub to deploy your site. Your store will be live at https://your-username.github.io</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <h3>Set Up Custom Domain (Optional)</h3>
+                    <p>Add a custom domain in your repository settings if you have one.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreeStore</h3>
+                    <p>Create free e-commerce stores for GitHub Pages. No monthly fees, no hidden charges.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p><a href="#features" style="color: white;">Features</a></p>
+                    <p><a href="#builder" style="color: white;">Store Builder</a></p>
+                    <p><a href="#instructions" style="color: white;">Instructions</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <p><a href="#" style="color: white;">GitHub Pages Guide</a></p>
+                    <p><a href="#" style="color: white;">E-commerce Tips</a></p>
+                    <p><a href="#" style="color: white;">FreeStore Documentation</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 FreeStore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to current tab and content
+                    tab.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Preview button
+            const previewBtn = document.getElementById('preview-btn');
+            previewBtn.addEventListener('click', () => {
+                alert('Store preview functionality would open in a new window with your current configuration.');
+            });
+            
+            // Export button
+            const exportBtn = document.getElementById('export-btn');
+            exportBtn.addEventListener('click', () => {
+                alert('Export functionality would download all necessary files for your store.');
+            });
+            
+            // Simulate live preview (in a real app, this would update the preview pane)
+            const textareas = document.querySelectorAll('.editor-textarea');
+            textareas.forEach(textarea => {
+                textarea.addEventListener('input', () => {
+                    // In a real implementation, this would update the preview
+                    console.log('Content updated');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
